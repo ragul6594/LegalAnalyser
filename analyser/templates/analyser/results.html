@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .navbar { background-color: #333; overflow: hidden; }
+        .navbar a { float: left; display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none; }
+        .navbar a:hover { background-color: #ddd; color: black; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
+        .score { font-size: 24px; margin: 20px 0; }
+        .score-value { font-weight: bold; }
+        .good { color: #4CAF50; }
+        .medium { color: #FFC107; }
+        .poor { color: #F44336; }
+        .issues { margin-top: 30px; }
+        .issue { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+        .issue-header { font-weight: bold; margin-bottom: 10px; }
+        .issue-details { margin-left: 20px; }
+        .btn { display: inline-block; padding: 10px 15px; background-color: #2196F3; color: white; text-decoration: none; border-radius: 4px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'analyser:upload' %}">Upload Document</a>
+        <a href="{% url 'analyser:generate' %}">Generate Document</a>
+    </div>
+    
+    <div class="container">
+        <h1>Analysis Results for {{ document.file.name }}</h1>
+        
+        <div class="score">
+            Document Score: 
+            <span class="score-value 
+                {% if document.analysis_result.score >= 80 %}good
+                {% elif document.analysis_result.score >= 60 %}medium
+                {% else %}poor{% endif %}">
+                {{ document.analysis_result.score }}
+            </span>/100
+        </div>
+        
+        <div class="summary">
+            <h2>Summary</h2>
+            <p>{{ document.analysis_result.summary }}</p>
+        </div>
+        
+        <div class="issues">
+            <h2>Issues Found</h2>
+            {% for issue in document.analysis_result.issues %}
+                <div class="issue">
+                    <div class="issue-header">
+                        Page {{ issue.page }}, Paragraph {{ issue.paragraph }}
+                    </div>
+                    <div class="issue-details">
+                        <p><strong>Problem:</strong> {{ issue.problem }}</p>
+                        <p><strong>Suggestion:</strong> {{ issue.suggestion }}</p>
+                        <p><strong>Relevant Case Laws:</strong> {{ issue.case_laws }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No issues found! The document looks good.</p>
+            {% endfor %}
+        </div>
+        
+        <div class="mt-4">
+            <form action="{% url 'analyser:fix_document' document.id %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Fix Document</button>
+            </form>
+            <a href="{% url 'analyser:chat_with_doc' document.id %}" class="btn btn-info">Discuss with Legal Assistant</a>
+            <a href="{% url 'analyser:upload' %}" class="btn btn-secondary">Analyze Another Document</a>
+        </div>
+    </div>
+</body>
+</html>

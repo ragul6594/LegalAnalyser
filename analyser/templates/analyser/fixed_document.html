@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Document</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .navbar { background-color: #333; overflow: hidden; }
+        .navbar a { float: left; display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none; }
+        .navbar a:hover { background-color: #ddd; color: black; }
+        .container { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .document-content { 
+            border: 1px solid #ddd; 
+            padding: 20px; 
+            margin-top: 20px; 
+            white-space: pre-wrap; 
+            font-family: 'Courier New', monospace; 
+            background-color: #f9f9f9;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .btn { 
+            display: inline-block; 
+            padding: 10px 15px; 
+            background-color: #2196F3; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'analyser:upload' %}">Upload Document</a>
+        <a href="{% url 'analyser:generate' %}">Generate Document</a>
+    </div>
+    
+    <div class="container">
+        <h1>Fixed Document: {{ document.file.name }}</h1>
+        <p>The document has been corrected based on the analysis.</p>
+        
+        <div class="document-content">
+            {{ fixed_text }}
+        </div>
+        
+        <div class="mt-4">
+            <a href="#" id="download-document" class="btn btn-success">Download Fixed Document</a>
+            <a href="{% url 'analyser:results' document.id %}" class="btn btn-secondary">Back to Analysis</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('download-document').addEventListener('click', function(e) {
+            e.preventDefault();
+            const documentText = `{{ fixed_text }}`;
+            const blob = new Blob([documentText], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'fixed_' + "{{ document.file.name }}";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>

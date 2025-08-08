@@ -1,0 +1,41 @@
+EMPLOYMENT AGREEMENT
+
+This Employment Agreement ("Agreement") is made between TechCorp India Pvt. Ltd. ("Company") and Rajesh Kumar ("Employee") effective January 1, 2024.
+
+1. POSITION AND DUTIES
+Employee is hired as Senior Software Developer and shall perform duties including software development, code review, and technical documentation.
+
+2. COMPENSATION
+Employee shall receive a monthly salary of Rs. 80,000 (Eighty Thousand Rupees) payable on the last working day of each month.
+
+3. WORKING HOURS
+Employee shall work 40 hours per week, Monday through Friday, from 9:00 AM to 6:00 PM.
+
+4. BENEFITS
+Employee shall be entitled to:
+- 21 days of paid annual leave
+- Medical insurance coverage
+- Provident fund contribution as per company policy
+
+5. PROBATION PERIOD
+Employee shall serve a probation period of 6 months from the date of joining.
+
+6. TERMINATION
+Company may terminate this agreement at any time with one month notice or payment in lieu thereof.
+
+7. CONFIDENTIALITY
+Employee agrees not to disclose any confidential information obtained during employment.
+
+8. NON-COMPETE
+Employee agrees not to engage in competing business for a period of 2 years after termination.
+
+9. GOVERNING LAW
+This agreement shall be governed by the laws of India.
+
+By signing below, both parties agree to the terms and conditions set forth in this Agreement.
+
+TechCorp India Pvt. Ltd.          Rajesh Kumar
+_____________________             _____________________
+Signature                         Signature
+
+Date: _______________             Date: _______________

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated {{ doc_type }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .document-content { 
+            border: 1px solid #ddd; 
+            padding: 20px; 
+            margin-top: 20px; 
+            white-space: pre-wrap; 
+            font-family: 'Courier New', monospace; 
+            background-color: #f9f9f9;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .btn { 
+            display: inline-block; 
+            padding: 10px 15px; 
+            background-color: #2196F3; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generated {{ doc_type }}</h1>
+        <p>Your document has been successfully generated.</p>
+        
+        <div class="document-content">
+            {{ document_text }}
+        </div>
+        
+        <div class="mt-4">
+            <a href="#" id="download-document" class="btn btn-success">Download Document</a>
+            <a href="{% url 'analyser:generate' %}" class="btn btn-secondary">Generate Another Document</a>
+            <a href="{% url 'analyser:upload' %}" class="btn btn-info">Analyze Document</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('download-document').addEventListener('click', function(e) {
+            e.preventDefault();
+            const documentText = `{{ document_text }}`;
+            const blob = new Blob([documentText], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '{{ doc_type|slugify }}.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>

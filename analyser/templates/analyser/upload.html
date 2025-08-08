@@ -1,0 +1,42 @@
+{% extends 'analyser/base.html' %}
+
+{% block title %}Upload Document{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Upload Legal Document</h2>
+    </div>
+    <div class="card-body">
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" id="upload-form">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_file" class="form-label">Document (PDF, DOCX, or TXT):</label>
+                {{ form.file }}
+            </div>
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+                <span class="spinner-border spinner-border-sm hidden" role="status" aria-hidden="true" id="spinner"></span>
+                Analyze Document
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('upload-form').addEventListener('submit', function() {
+        const submitBtn = document.getElementById('submit-btn');
+        const spinner = document.getElementById('spinner');
+        
+        submitBtn.disabled = true;
+        spinner.classList.remove('hidden');
+    });
+</script>
+<style>
+    .hidden {
+        display: none;
+    }
+</style>
+{% endblock %}

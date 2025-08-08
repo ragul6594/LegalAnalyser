@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Legal Document</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .navbar { background-color: #333; overflow: hidden; }
+        .navbar a { float: left; display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none; }
+        .navbar a:hover { background-color: #ddd; color: black; }
+        .container { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"], textarea { width: 100%; padding: 8px; }
+        select { width: 100%; padding: 8px; }
+        .error { color: red; }
+        button { background-color: #4CAF50; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+        .hidden { display: none; }
+
+        /* Spinner styles */
+        .spinner-border {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            vertical-align: text-bottom;
+            border: 0.15em solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spinner-border 0.75s linear infinite;
+        }
+
+        @keyframes spinner-border {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'analyser:upload' %}">Upload Document</a>
+        <a href="{% url 'analyser:generate' %}">Generate Document</a>
+    </div>
+    
+    <div class="container">
+        <h1>Generate Legal Document</h1>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <!-- FIXED: Updated to match your urls.py -->
+        <form method="post" action="{% url 'analyser:generate' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="doc_type">Document Type:</label>
+                <select name="doc_type" id="doc_type" required>
+                    <option value="">Select document type</option>
+                    <option value="Agreement">Agreement</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Will">Will</option>
+                    <option value="Affidavit">Affidavit</option>
+                    <option value="Lease Agreement">Lease Agreement</option>
+                    <option value="Notice">Notice</option>
+                    <option value="Power of Attorney">Power of Attorney</option>
+                </select>
+            </div>
+            
+            <div id="dynamic-fields"></div>
+            
+            <button id="generate-button" type="submit" class="btn btn-primary">Generate Document</button>
+        </form>
+    </div>
+
+    <script>
+        const docFields = {
+            'Agreement': ['Party 1', 'Party 2', 'Effective Date', 'Terms'],
+            'Contract': ['Client', 'Contractor', 'Services', 'Payment Terms'],
+            'Will': ['Testator', 'Executor', 'Beneficiaries', 'Assets'],
+            'Affidavit': ['Affiant', 'Statement', 'Date', 'Place'],
+            'Lease Agreement': ['Landlord', 'Tenant', 'Property Address', 'Rent Amount', 'Lease Term'],
+            'Notice': ['Sender', 'Recipient', 'Subject', 'Date'],
+            'Power of Attorney': ['Principal', 'Agent', 'Powers', 'Effective Date']
+        };
+
+        document.getElementById('doc_type').addEventListener('change', function() {
+            const docType = this.value;
+            const dynamicFields = document.getElementById('dynamic-fields');
+            dynamicFields.innerHTML = '';
+            
+            if (docFields[docType]) {
+                docFields[docType].forEach(field => {
+                    const formGroup = document.createElement('div');
+                    formGroup.className = 'form-group';
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = field.toLowerCase().replace(/ /g, '-');
+                    label.textContent = field + ':';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.name = field.toLowerCase().replace(/ /g, '_');
+                    input.id = field.toLowerCase().replace(/ /g, '-');
+                    input.required = true;
+                    
+                    formGroup.appendChild(label);
+                    formGroup.appendChild(input);
+                    dynamicFields.appendChild(formGroup);
+                });
+            }
+        });
+
+        // Spinner effect on submit (normal Django submission)
+        document.addEventListener('DOMContentLoaded', function () {
+            const generateButton = document.getElementById('generate-button');
+            const form = generateButton.closest('form');
+
+            form.addEventListener('submit', function () {
+                generateButton.innerHTML = '<span class="spinner-border" role="status" aria-hidden="true"></span> Generating...';
+                generateButton.disabled = true;
+            });
+        });
+    </script>
+</body>
+</html>
